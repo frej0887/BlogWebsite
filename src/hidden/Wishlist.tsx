@@ -66,7 +66,7 @@ const Wishlist = () => {
       </div>
 
       <div>
-        {wishes.length == 0
+        {wishes ===undefined || wishes.length == 0
           ? <MyText>You don't have access</MyText>
           : wishes.map(({title, link, image_link, note}) => {
             return (

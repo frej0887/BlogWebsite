@@ -8,6 +8,7 @@ import {About} from "./pages/About.tsx";
 import {NoPage} from "./pages/NoPage.tsx";
 import {LayoutContext} from './contexts.tsx';
 import {SingleProject} from "./pages/SingleProject.tsx";
+import Wishlist from "./hidden/Wishlist.tsx";
 
 
 function App() {
@@ -23,6 +24,7 @@ function App() {
             <Route path="/" element={<Layout/>}>
               <Route index element={<Home/>}/>
               <Route path="about" element={<About/>}/>
+              <Route path="wishlist" element={<Wishlist/>}/>
               <Route path=":type" element={<ProjectList/>}/>
               <Route path=":type/:projectSlug" Component={SingleProject}/>
               <Route path="*" element={<NoPage/>}/>

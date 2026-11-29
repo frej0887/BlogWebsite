@@ -15,10 +15,9 @@ type ImgProps = {
   alt: string;
 }
 
-type DoubleImgProps = {
-  img1: ImgProps
-  img2: ImgProps
-}
+type MultiImgProps = {
+  images: ImgProps[]
+};
 
 type AProps = {
   href: string;
@@ -59,20 +58,29 @@ export const MyProjectTitle = ({children, date}: PropsWithChildren<DateProps>) =
 };
 export const MyHeader1 = ({children}: Props) => <h2>{children}</h2>;
 export const MyHeader2 = ({children}: Props) => <h3>{children}</h3>;
-export const MyImage = ({src, alt}: ImgProps) => {
+export const MyLargeImage = ({src, alt}: ImgProps) => {
   const theme = useContext(LayoutContext);
   return <div id={"image"}><img src={'../images/' + src} alt={alt} className={theme.is_mobile ? 'image-mobile' : 'image-desktop'}/></div>;
 }
-export const MyDoubleImage = ({img1, img2}: DoubleImgProps) => {
-  const theme = useContext(LayoutContext);
-  return <div id={"double-image"}>
-    <img src={'../images/' + img1.src} alt={img1.alt} className={theme.is_mobile ? 'image-mobile' : 'image-desktop'}/>
-    <img src={'../images/' + img2.src} alt={img2.alt} className={theme.is_mobile ? 'image-mobile' : 'image-desktop'}/>
+export const MyImage = ({src, alt}: ImgProps) => {
+  return <div id={"image-grid"}>
+    <img src={'../images/' + src} alt={alt}/>
+  </div>;
+}
+export const MyMultiImage = ({images}: MultiImgProps) => {
+  return <div id={"image-grid"}>
+    {images.map(({src, alt}) => (
+      <img src={'../images/' + src} alt={alt}/>
+    ))}
   </div>;
 }
 export const MyText = ({children}: Props) => {
   const theme = useContext(LayoutContext);
   return (<p style={{textAlign: (theme.is_mobile ? 'left' : 'justify')}}>{children}</p>)
+};
+export const MyBold = ({children}: Props) => {
+  const theme = useContext(LayoutContext);
+  return (<strong style={{textAlign: (theme.is_mobile ? 'left' : 'justify')}}>{children}</strong>)
 };
 export const MyNote = ({children}: Props) => {
   const theme = useContext(LayoutContext);

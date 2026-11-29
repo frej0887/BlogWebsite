@@ -89,18 +89,16 @@ header
     width: 80%
 
 
-#double-image
+#image-grid
   display: flex
-  justify-content: space-between
+  justify-content: center
+  flex-wrap: wrap
+  gap: 1rem
+  margin-top: 1rem
+  margin-bottom: 1rem
 
   img
-    height: auto
-
-  .image-mobile
-    width: 49%
-
-  .image-desktop
-    width: 49%
+    width: calc(50% - 0.5rem)
 
 
 h2, h3

@@ -2,7 +2,7 @@ import {
   MyProjectTitle,
   MyHeader1,
   MyHeader2,
-  MyImage,
+  MyLargeImage,
   MyList,
   MyListItem,
   MyOuter,
@@ -19,7 +19,8 @@ export const WatchStrap = () => {
       <MyText>
         My old watchstrap was breaking, so I decided to create a new one
       </MyText>
-      <MyImage src={'watchstrap/watchstrap.jpg'} alt={'My new leather strap'}></MyImage>
+      <MyLargeImage src={'watchstrap/watchstrap.jpg'} alt={'My new leather strap'}></MyLargeImage>
+      <MyHeader1>My restrictions</MyHeader1>
       <MyText>
         There exists a lot of tools for leatherwork, but I decided to try to create this strap while buying as few
         tools as possible.

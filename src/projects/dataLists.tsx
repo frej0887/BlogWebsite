@@ -6,6 +6,7 @@ import {Website} from "./code/Website.tsx";
 import {GalaxyBuds} from "./repairs/GalaxyBuds.tsx";
 import {MoneyCountingHelper} from "./code/MoneyCountingHelper.tsx";
 import {WoodenLampshade} from "./material/WoodenLampshade.tsx";
+import {Quiver} from "./material/Quiver.tsx";
 
 const materialContent = [{
   project: <Dinosaur/>,
@@ -22,6 +23,11 @@ const materialContent = [{
   previewName: 'Wooden lampshade',
   previewText: 'Layered wooden lampshade for bedside lamp',
   previewImage: 'images/wooden_lampshade/done.jpg'
+},{
+  project: <Quiver/>,
+  previewName: 'Archery quiver',
+  previewText: '',
+  previewImage: ''
 }];
 
 const recipeContent = [{

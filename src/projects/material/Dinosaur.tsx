@@ -2,7 +2,7 @@ import {
   MyProjectTitle,
   MyHeader1,
   MyHeader2,
-  MyImage,
+  MyLargeImage,
   MyLink,
   MyOuter,
   MyText, MyMaterialList,
@@ -17,9 +17,9 @@ export const Dinosaur = () => {
         <MyLink
           href={'https://www.imerco.dk/casa-living-vandkande-dinosaur-1-liter-plastik-groen?id=100433309'}>Imerco</MyLink>
       </MyText>
-      <MyImage src={'watering_can/wateringcan_before.jpg'} alt={'The watering can before'}></MyImage>
+      <MyLargeImage src={'watering_can/wateringcan_before.jpg'} alt={'The watering can before'}></MyLargeImage>
       <MyText>This is it after</MyText>
-      <MyImage src={'watering_can/left.jpg'} alt={'The watering can after'}></MyImage>
+      <MyLargeImage src={'watering_can/left.jpg'} alt={'The watering can after'}></MyLargeImage>
       <MyMaterialList materialListItems={[
         {
           text: '20mm ⋅ 3mm leather strap from Panduro',

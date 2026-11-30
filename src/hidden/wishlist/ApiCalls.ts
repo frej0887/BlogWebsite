@@ -74,7 +74,7 @@ export const addWish = async (
     headers: authHeaders(bearerToken)
   })
   if (!response.ok)
-    throw new Error("Could not edit wish");
+    throw new Error("Could not add wish");
 }
 
 export const deleteWish = async (

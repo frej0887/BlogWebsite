@@ -47,17 +47,18 @@ const ReadOnlyWishlist = ({wishes}: ReadOnlyWishlistProps) => {
 type EditAbleWishlistProps = {
   wishes: Wish[];
   userName: string;
+  refreshWishes: () => Promise<void>;
 }
 
-const EditAbleWishlist = ({wishes, userName}: EditAbleWishlistProps) => {
+const EditAbleWishlist = ({wishes, userName, refreshWishes}: EditAbleWishlistProps) => {
   return (
     <div>
       {wishes.map(({title, link, image_link, note, id}) => {
         return (
-          <EditWishComponent userName={userName} id={id} initImageLink={image_link} initLink={link} initNote={note} initTitle={title}/>
+          <EditWishComponent key={id} userName={userName} id={id} initImageLink={image_link} initLink={link} initNote={note} initTitle={title} onWishDeleted={refreshWishes}/>
         )
       })}
-      <AddWishComponent userName={userName}/>
+      <AddWishComponent userName={userName} onWishAdded={refreshWishes}/>
     </div>
   )
 }
@@ -71,11 +72,12 @@ type WishlistSelectorProps = {
   userName: string;
   isAdmin: boolean;
   isLoggedIn: boolean;
+  refreshWishes: () => Promise<void>;
 }
 
-const WishlistSelector = ({wishes, userName, isAdmin, isLoggedIn}: WishlistSelectorProps) => {
+const WishlistSelector = ({wishes, userName, isAdmin, isLoggedIn, refreshWishes}: WishlistSelectorProps) => {
   if (isAdmin)
-    return <EditAbleWishlist wishes={wishes} userName={userName}/>
+    return <EditAbleWishlist wishes={wishes} userName={userName} refreshWishes={refreshWishes}/>
   if (isLoggedIn && (wishes === undefined || wishes.length == 0))
     return <NotAbleWishlist/>
   return <ReadOnlyWishlist wishes={wishes}/>
@@ -114,6 +116,11 @@ const Wishlist = () => {
     }
   }
 
+  const refreshWishes = async () => {
+    const {wishes} = await fetchWishes(userName)
+    setWishes(wishes)
+  }
+
   // Log in once with the saved name when the page loads
   useEffect(() => {
     if (userName)
@@ -134,7 +141,7 @@ const Wishlist = () => {
       />
 
       <div>
-        <WishlistSelector wishes={wishes} userName={userName} isAdmin={isAdmin} isLoggedIn={isLoggedIn}/>
+        <WishlistSelector wishes={wishes} userName={userName} isAdmin={isAdmin} isLoggedIn={isLoggedIn} refreshWishes={refreshWishes}/>
       </div>
     </>
   )

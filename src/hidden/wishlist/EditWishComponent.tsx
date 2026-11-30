@@ -7,10 +7,11 @@ type EditWishComponentProps = {
   initTitle: string,
   initImageLink: string,
   initLink: string,
-  initNote: string
+  initNote: string,
+  onWishDeleted: () => Promise<void>;
 }
 
-const EditWishComponent = ({userName, id, initImageLink, initLink, initNote, initTitle}: EditWishComponentProps) => {
+const EditWishComponent = ({userName, id, initImageLink, initLink, initNote, initTitle, onWishDeleted}: EditWishComponentProps) => {
   const [title, setTitle] = useState(initTitle)
   const [imageLink, setImageLink] = useState(initImageLink)
   const [link, setLink] = useState(initLink)
@@ -61,9 +62,13 @@ const EditWishComponent = ({userName, id, initImageLink, initLink, initNote, ini
           <button
             className={'danger'}
             style={{cursor: 'pointer'}}
-            onClick={() => {
-              deleteWish(userName, id)
-                .then(() => console.log("Deleted"))
+            onClick={async () => {
+              try {
+                await deleteWish(userName, id)
+                await onWishDeleted()
+              } catch (error) {
+                console.error("Could not delete wish", error)
+              }
             }}>
             Delete
           </button>

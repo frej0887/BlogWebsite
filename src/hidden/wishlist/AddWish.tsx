@@ -15,7 +15,7 @@ const AddWishComponent = ({userName}: AddWishComponentProps) => {
   return (
     <>
       <MyHeader2>Add new wish</MyHeader2>
-      <div style={{display: "flex", gap: 15, marginTop: "0.5em", marginBottom: "2em"}} key={title}>
+      <div style={{display: "flex", gap: 15, marginTop: "0.5em", marginBottom: "2em"}}>
         <img src={imageLink} style={{width: '30%'}} alt={`Image comes with valid image url`}/>
         <div style={{display: "flex", flexDirection: "column", justifyContent: "space-between"}}>
           <p>Title</p>

@@ -5,15 +5,20 @@ type fetchData = {
   loggedIn: boolean,
 }
 
+const authHeaders = (bearerToken: string) => new Headers({
+  "Authorization": "Bearer " + bearerToken.toLocaleLowerCase().trim()
+})
+
+const wishParams = (title: string, imageLink: string, link: string, note: string) =>
+  new URLSearchParams({title, link, image_link: imageLink, note})
+
 export const fetchWishes = async (
   bearerToken: string,
 ): Promise<fetchData> => {
 
   const response = await fetch("/wishes_api/wishes", {
     method: "GET",
-    headers: new Headers({
-      "Authorization": "Bearer " + bearerToken.toLocaleLowerCase().trim()
-    })
+    headers: authHeaders(bearerToken)
   })
   if (response.ok) {
     const data = await response.json()
@@ -27,9 +32,7 @@ export const fetchIsAdmin = async (
 ): Promise<boolean> => {
   const response = await fetch("/wishes_api/users/me", {
     method: "GET",
-    headers: new Headers({
-      "Authorization": "Bearer " + bearerToken
-    })
+    headers: authHeaders(bearerToken)
   });
   if (response.ok) {
     const data = await response.json();
@@ -48,11 +51,10 @@ export const editWish = async (
   newNote: string,
 ): Promise<void> => {
 
-  const response = await fetch(`/wishes_api/wishes/${itemId}?title=${newTitle}&link=${newLink}&image_link=${newImageLink}&note=${newNote}`, {
+  const params = wishParams(newTitle, newImageLink, newLink, newNote)
+  const response = await fetch(`/wishes_api/wishes/${itemId}?${params}`, {
     method: "PUT",
-    headers: new Headers({
-      "Authorization": "Bearer " + bearerToken
-    })
+    headers: authHeaders(bearerToken)
   })
   if (!response.ok)
     throw new Error("Could not edit wish");
@@ -66,11 +68,10 @@ export const addWish = async (
   newNote: string,
 ): Promise<void> => {
 
-  const response = await fetch(`/wishes_api/wishes?title=${newTitle}&link=${newLink}&image_link=${newImageLink}&note=${newNote}`, {
+  const params = wishParams(newTitle, newImageLink, newLink, newNote)
+  const response = await fetch(`/wishes_api/wishes?${params}`, {
     method: "POST",
-    headers: new Headers({
-      "Authorization": "Bearer " + bearerToken
-    })
+    headers: authHeaders(bearerToken)
   })
   if (!response.ok)
     throw new Error("Could not edit wish");
@@ -83,9 +84,7 @@ export const deleteWish = async (
 
   const response = await fetch(`/wishes_api/wishes/${itemId}`, {
     method: "DELETE",
-    headers: new Headers({
-      "Authorization": "Bearer " + bearerToken
-    })
+    headers: authHeaders(bearerToken)
   })
   if (!response.ok)
     throw new Error("Could not delete wish");

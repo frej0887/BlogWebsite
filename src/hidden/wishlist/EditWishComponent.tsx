@@ -16,9 +16,18 @@ const EditWishComponent = ({userName, id, initImageLink, initLink, initNote, ini
   const [link, setLink] = useState(initLink)
   const [note, setNote] = useState(initNote)
 
+  const hasChanges =
+    title !== initTitle || imageLink !== initImageLink || link !== initLink || note !== initNote
+
+  const restoreOriginalValues = () => {
+    setTitle(initTitle)
+    setImageLink(initImageLink)
+    setLink(initLink)
+    setNote(initNote)
+  }
 
   return (
-    <div style={{display: "flex", gap: 15, marginTop: "0.5em", marginBottom: "2em"}} key={title}>
+    <div style={{display: "flex", gap: 15, marginTop: "0.5em", marginBottom: "2em"}} key={id}>
       <img src={imageLink} style={{width: '30%'}} alt={`Image of ${title}`}/>
       <div style={{display: "flex", flexDirection: "column", justifyContent: "space-between"}}>
         <p>Title</p>
@@ -41,6 +50,13 @@ const EditWishComponent = ({userName, id, initImageLink, initLink, initNote, ini
                 .then(() => console.log("Edited"))
             }}>
             Save
+          </button>
+          <button
+            className={'danger'}
+            style={{cursor: hasChanges ? 'pointer' : 'not-allowed'}}
+            disabled={!hasChanges}
+            onClick={restoreOriginalValues}>
+            Restore
           </button>
           <button
             className={'danger'}

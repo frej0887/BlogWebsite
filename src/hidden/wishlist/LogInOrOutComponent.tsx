@@ -26,10 +26,15 @@ const LogInComponent = ({savedUserName, loginError, logIn}: LogInComponentProps)
         }}
         className={'login-form'}
       >
+        {/* Not marked as a username/password field, and autocomplete off,
+            so browsers and phone keyboards don't save or suggest the secret */}
         <input
           type={'text'}
-          name={'username'}
-          autoComplete={'username'}
+          name={'access-code'}
+          autoComplete={'off'}
+          autoCorrect={'off'}
+          autoCapitalize={'off'}
+          spellCheck={false}
           onChange={(e) => setName(e.target.value)}
           value={name}
           autoFocus={true}

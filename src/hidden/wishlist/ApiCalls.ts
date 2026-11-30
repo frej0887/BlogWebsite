@@ -6,7 +6,7 @@ type fetchData = {
 }
 
 const authHeaders = (bearerToken: string) => new Headers({
-  "Authorization": "Bearer " + bearerToken.toLocaleLowerCase().trim()
+  "Authorization": "Bearer " + bearerToken.trim()
 })
 
 const wishParams = (title: string, imageLink: string, link: string, note: string) =>

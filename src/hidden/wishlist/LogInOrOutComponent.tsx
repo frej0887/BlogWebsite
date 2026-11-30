@@ -24,7 +24,7 @@ const LogInComponent = ({savedUserName, loginError, logIn}: LogInComponentProps)
           e.preventDefault()
           void logIn(name)
         }}
-        style={{display: "flex", gap: 15, marginTop: "0.5em", marginBottom: "1em"}}
+        className={'login-form'}
       >
         <input
           type={'text'}
@@ -34,10 +34,7 @@ const LogInComponent = ({savedUserName, loginError, logIn}: LogInComponentProps)
           value={name}
           autoFocus={true}
         />
-        <button
-          type={'submit'}
-          style={{cursor: 'pointer'}}
-        >Log in
+        <button type={'submit'}>Log in
         </button>
       </form>
       {loginError
@@ -54,7 +51,6 @@ const LogOutComponent = ({logOut}: LogOutComponentProps) => {
     <button
       className={"danger"}
       onClick={logOut}
-      style={{cursor: 'pointer'}}
     >
       Log out
     </button>

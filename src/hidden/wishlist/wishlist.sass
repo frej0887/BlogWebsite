@@ -1,0 +1,52 @@
+@use "../../styles/colors.sass" as *
+
+.wishlist
+  button
+    cursor: pointer
+    &:disabled
+      cursor: not-allowed
+
+  .login-form
+    display: flex
+    gap: 15px
+    margin-top: 0.5em
+    margin-bottom: 1em
+
+  .edit-toggle
+    margin-top: 0.5em
+    margin-bottom: 1em
+    margin-left: 15px
+
+  // One wish: text on the left, image on the right
+  .wish-row
+    display: flex
+    gap: 15px
+    margin-top: 0.5em
+    margin-bottom: 2em
+    padding: 1.25rem
+    background: $gray-70
+    border: 1px solid $gray-60
+    border-radius: 10px
+
+  .wish-details
+    display: flex
+    flex-direction: column
+    justify-content: space-between
+    flex: 1
+
+  .wish-buttons
+    display: flex
+    gap: 15px
+    margin-top: 0.5em
+
+  // Same size and position for every wish image; the whole image is shown, letterboxed if needed.
+  // 280px square on wide screens, shrinks (staying square) to at most half the row on narrow ones.
+  .wish-image
+    max-width: 50%
+    width: 280px
+    height: auto
+    aspect-ratio: 1 / 1
+    object-fit: contain
+    flex-shrink: 0
+    background: #fff
+    border-radius: 6px

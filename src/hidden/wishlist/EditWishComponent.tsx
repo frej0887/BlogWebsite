@@ -1,6 +1,5 @@
 import {useState} from "react";
 import {deleteWish, editWish} from "./ApiCalls.ts";
-import {wishImageStyle} from "./wishStyles.ts";
 
 type EditWishComponentProps = {
   userName: string;
@@ -31,8 +30,8 @@ const EditWishComponent = ({userName, id, initImageLink, initLink, initNote, ini
   }
 
   return (
-    <div style={{display: "flex", gap: 15, marginTop: "0.5em", marginBottom: "2em"}} key={id}>
-      <div style={{display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1}}>
+    <div className={'wish-row'}>
+      <div className={'wish-details'}>
         <p>Title <span className={'required'}>*</span></p>
         <input type={"text"} value={title} onChange={e => setTitle(e.target.value)}/>
 
@@ -45,9 +44,8 @@ const EditWishComponent = ({userName, id, initImageLink, initLink, initNote, ini
         <p>Note</p>
         <input type={"text"} value={note} onChange={e => setNote(e.target.value)}/>
 
-        <div style={{display: "flex", gap: 15, marginTop: "0.5em"}} key={title}>
+        <div className={'wish-buttons'}>
           <button
-            style={{cursor: hasTitle ? 'pointer' : 'not-allowed'}}
             disabled={!hasTitle}
             onClick={async () => {
               try {
@@ -60,14 +58,12 @@ const EditWishComponent = ({userName, id, initImageLink, initLink, initNote, ini
           </button>
           <button
             className={'danger'}
-            style={{cursor: hasChanges ? 'pointer' : 'not-allowed'}}
             disabled={!hasChanges}
             onClick={restoreOriginalValues}>
             Restore
           </button>
           <button
             className={'danger'}
-            style={{cursor: 'pointer'}}
             onClick={async () => {
               try {
                 await deleteWish(userName, id)
@@ -81,7 +77,7 @@ const EditWishComponent = ({userName, id, initImageLink, initLink, initNote, ini
         </div>
       </div>
       {imageLink
-        ? <img src={imageLink} style={wishImageStyle} alt={`Image of ${title}`}/>
+        ? <img src={imageLink} className={'wish-image'} alt={`Image of ${title}`}/>
         : <></>
       }
     </div>

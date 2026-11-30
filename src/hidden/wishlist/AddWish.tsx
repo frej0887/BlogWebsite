@@ -1,7 +1,6 @@
 import {useState} from "react";
 import {addWish} from "./ApiCalls.ts";
 import {MyHeader2} from "../../components/SingleProjectComponents.tsx";
-import {wishImageStyle} from "./wishStyles.ts";
 
 type AddWishComponentProps = {
   userName: string;
@@ -27,8 +26,8 @@ const AddWishComponent = ({userName, onWishAdded}: AddWishComponentProps) => {
   return (
     <>
       <MyHeader2>Add new wish</MyHeader2>
-      <div style={{display: "flex", gap: 15, marginTop: "0.5em", marginBottom: "2em"}}>
-        <div style={{display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1}}>
+      <div className={'wish-row'}>
+        <div className={'wish-details'}>
           <p>Title <span className={'required'}>*</span></p>
           <input type={"text"} value={title} onChange={e => setTitle(e.target.value)}/>
 
@@ -41,9 +40,8 @@ const AddWishComponent = ({userName, onWishAdded}: AddWishComponentProps) => {
           <p>Note</p>
           <input type={"text"} value={note} onChange={e => setNote(e.target.value)}/>
 
-          <div style={{display: "flex", gap: 15, marginTop: "0.5em"}}>
+          <div className={'wish-buttons'}>
             <button
-              style={{cursor: hasTitle ? 'pointer' : 'not-allowed'}}
               disabled={!hasTitle}
               onClick={async () => {
                 try {
@@ -58,7 +56,6 @@ const AddWishComponent = ({userName, onWishAdded}: AddWishComponentProps) => {
             </button>
             <button
               className={'danger'}
-              style={{cursor: hasInput ? 'pointer' : 'not-allowed'}}
               disabled={!hasInput}
               onClick={clearFields}>
               Clear
@@ -66,7 +63,7 @@ const AddWishComponent = ({userName, onWishAdded}: AddWishComponentProps) => {
           </div>
         </div>
         {imageLink
-          ? <img src={imageLink} style={wishImageStyle} alt={`Image comes with valid image url`}/>
+          ? <img src={imageLink} className={'wish-image'} alt={`Image comes with valid image url`}/>
           : <></>
         }
       </div>

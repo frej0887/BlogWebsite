@@ -4,8 +4,8 @@ import {MyHeader1, MyNote, MyText} from "../../components/SingleProjectComponent
 import LogInOrOutComponent from "./LogInOrOutComponent.tsx";
 import EditWishComponent from "./EditWishComponent.tsx";
 import AddWishComponent from "./AddWish.tsx";
-import {wishImageStyle} from "./wishStyles.ts";
 import { useLocalStorage } from 'usehooks-ts'
+import './wishlist.sass'
 
 export type Wish = {
   id: number,
@@ -24,8 +24,8 @@ const ReadOnlyWishlist = ({wishes}: ReadOnlyWishlistProps) => {
     <div>
       {wishes.map(({title, link, image_link, note}) => {
         return (
-          <div style={{display: "flex", gap: 15, marginTop: "0.5em", marginBottom: "2em"}} key={title}>
-            <div style={{display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1}}>
+          <div key={title} className={'wish-row'}>
+            <div className={'wish-details'}>
               <div>
                 <MyText>{title}</MyText>
                 {note
@@ -35,13 +35,13 @@ const ReadOnlyWishlist = ({wishes}: ReadOnlyWishlistProps) => {
               </div>
               {link
                 ? <a href={link} target={"_blank"}>
-                  <button style={{cursor: 'pointer'}}>Link</button>
+                  <button>Link</button>
                 </a>
                 : <></>
               }
             </div>
             {image_link
-              ? <img src={image_link} style={wishImageStyle} alt={`Image of ${title}`}/>
+              ? <img src={image_link} className={'wish-image'} alt={`Image of ${title}`}/>
               : <></>
             }
           </div>
@@ -139,7 +139,7 @@ const Wishlist = () => {
   }, [])
 
   return (
-    <>
+    <div className={'wishlist'}>
       <MyHeader1>Wishlist</MyHeader1>
       <LogInOrOutComponent
         isAdmin={isAdmin}
@@ -153,7 +153,7 @@ const Wishlist = () => {
       {isAdmin
         ? <button
           onClick={() => setIsEditing(!isEditing)}
-          style={{cursor: 'pointer', marginTop: "0.5em", marginBottom: "1em", marginLeft: 15}}
+          className={'edit-toggle'}
         >
           {isEditing ? "View" : "Edit"}
         </button>
@@ -163,7 +163,7 @@ const Wishlist = () => {
       <div>
         <WishlistSelector wishes={wishes} userName={userName} isAdmin={isAdmin} isLoggedIn={isLoggedIn} isEditing={isEditing} refreshWishes={refreshWishes}/>
       </div>
-    </>
+    </div>
   )
 }
 

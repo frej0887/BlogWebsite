@@ -1,0 +1,47 @@
+@use '@styles' as *
+
+.carousel
+  margin-top: $space-xl
+
+  .carousel-slide
+    display: flex
+    align-items: center
+    justify-content: center
+    aspect-ratio: 3 / 2
+    background-size: contain
+    background-repeat: no-repeat
+    background-position: center
+
+  .carousel-caption
+    display: none
+    margin-top: auto
+    padding: $space-sm
+    background: $caption-bg
+    color: $caption-text
+    +desktop
+      padding: $space-md
+
+  &:hover .carousel-caption
+    display: block
+
+  // The slideshow's arrows and dots are buttons; undo the site-wide button size
+  // so the library's own 30px circles and 7px dots keep their shape
+  .default-nav, .each-slideshow-indicator
+    min-width: 0
+    padding: 0
+
+  // Pull the arrows in from the edges of the image
+  .default-nav:first-of-type
+    left: $space-md
+
+  .default-nav:last-of-type
+    right: $space-md
+
+  .each-slideshow-indicator
+    width: 7px
+    height: 7px
+
+  // Light dots instead of the library's black ones, which vanish on the dark background.
+  // Extra selectors are needed to outrank the library's rule.
+  ul.indicators li .each-slideshow-indicator::before
+    background: $text

@@ -1,8 +1,6 @@
 import {type TenderState} from "./moneyCountingHelper/types.tsx";
 import {useStatusHandler} from "./moneyCountingHelper/hooks.tsx";
 import './moneyCountingHelper/styles.sass';
-import {useContext} from "react";
-import {LayoutContext} from "../../contexts.tsx";
 
 const MoneyRow = ({state, setState}: TenderState) =>
   <tr>
@@ -22,9 +20,8 @@ const MoneyRow = ({state, setState}: TenderState) =>
 
 export const MoneyCountingHelper = () => {
   const {values, sum, reset} = useStatusHandler()
-  const theme = useContext(LayoutContext);
   return (
-    <div className={theme.is_mobile ? 'mobile' : 'desktop'}>
+    <div className={'money-counter'}>
     <table>
       <thead>
         <tr>

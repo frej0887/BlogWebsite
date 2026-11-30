@@ -1,5 +1,5 @@
 import {useCallback, useEffect, useState} from "react";
-import './workhourCalculator/WorkhourCalculator.css';
+import './workhourCalculator/WorkhourCalculator.sass';
 import {TimeFieldColumn} from "./workhourCalculator/TimeFieldColumn.tsx";
 import {FieldColumn} from "./workhourCalculator/FieldColumn.tsx";
 import {WeekdayContext, WeekdayContextDispatch} from "./workhourCalculator/contexts.tsx";
@@ -95,7 +95,7 @@ export const WorkhourCalculator = () => {
   }
 
   return (
-    <div>
+    <div className={'workhour-calculator'}>
       <WeekdayContext value={{
         usedWeekdays,
         selectedStart,
@@ -123,7 +123,7 @@ export const WorkhourCalculator = () => {
 
 const Table = () => {
   return (
-    <div style={{...{display: "flex", flexDirection: "row"}}}>
+    <div className={'week-table'}>
       <TimeFieldColumn/>
       {ALL_WEEKDAYS.map((name, weekday) => FieldColumn(name, weekday))}
     </div>

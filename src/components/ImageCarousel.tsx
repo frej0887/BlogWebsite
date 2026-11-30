@@ -1,6 +1,7 @@
 import {useContext, useState} from "react";
 import {Slide} from "react-slideshow-image";
 import {LayoutContext} from "../contexts.tsx";
+import './ImageCarousel.sass'
 
 type ImageCarouselItem = {
   src: string;
@@ -10,20 +11,18 @@ type ImageCarouselProps = {
   slideImages: ImageCarouselItem[];
 }
 export const MyImageCarousel = ({slideImages}: ImageCarouselProps) => {
-  const [display, setDisplay] = useState<boolean>();
+  // Arrows are a Slide prop, so hover still needs JS; captions are shown on hover by CSS
+  const [hovered, setHovered] = useState<boolean>(false);
   const theme = useContext(LayoutContext);
 
-  const displayStyle = display ? {} : {display: 'none'};
-  const deviceStyle= theme.is_mobile ? {padding: '0.5rem'} : {padding: '1rem'};
-
   return (
-    <div style={{...{marginTop: '2rem'}}} onMouseEnter={() => setDisplay(true)} onMouseLeave={() => setDisplay(false)}>
-      <Slide transitionDuration={250} arrows={theme.is_mobile ? false : display} canSwipe={true} indicators={true}>
+    <div className={'carousel'} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
+      <Slide transitionDuration={250} arrows={theme.is_mobile ? false : hovered} canSwipe={true} indicators={true}>
         {slideImages.map((slideImage, index) => {
           return (
             <div key={index}>
-              <div style={{...imageStyle, 'backgroundImage': `url(../images/${slideImage.src})`}}>
-                {slideImage.caption == undefined ||slideImage.caption == '' ? null : <span style={{...hoverOnImageStyle, ...deviceStyle, ...displayStyle, ...{marginTop: 'auto'}}}>{slideImage.caption}</span>}
+              <div className={'carousel-slide'} style={{backgroundImage: `url(../images/${slideImage.src})`}}>
+                {slideImage.caption ? <span className={'carousel-caption'}>{slideImage.caption}</span> : null}
               </div>
             </div>
           );
@@ -31,18 +30,4 @@ export const MyImageCarousel = ({slideImages}: ImageCarouselProps) => {
       </Slide>
     </div>
   )
-}
-const hoverOnImageStyle = {
-  background: '#efefef',
-  color: '#000000',
-  border: '0'
-}
-const imageStyle = {
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  backgroundSize: 'contain',
-  backgroundRepeat: 'no-repeat',
-  backgroundPosition: 'center',
-  aspectRatio: '3/2',
 }

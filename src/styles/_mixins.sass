@@ -1,0 +1,23 @@
+@use 'tokens' as *
+@use 'colors' as *
+
+// Screens at least $bp-desktop wide (matches is_mobile == false)
+@mixin desktop
+  @media (min-width: $bp-desktop)
+    @content
+
+// Screens narrower than $bp-desktop (matches is_mobile == true)
+@mixin mobile
+  @media (max-width: $bp-desktop - 0.02px)
+    @content
+
+@mixin flex-col
+  display: flex
+  flex-direction: column
+
+// Boxed surface, e.g. a wishlist row
+@mixin card
+  padding: 1.25rem
+  background: $surface
+  border: 1px solid $border
+  border-radius: $radius-lg

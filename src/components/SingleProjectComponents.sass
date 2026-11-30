@@ -1,0 +1,37 @@
+@use '@styles' as *
+
+.project-title
+  margin-bottom: $space-md
+
+.project-text
+  text-align: left
+  +desktop
+    text-align: justify
+
+.project-image
+  display: flex
+  justify-content: center
+
+  img
+    width: 100%
+    height: auto
+    +desktop
+      width: 80%
+
+.project-double-image
+  display: flex
+  justify-content: space-between
+
+  img
+    width: 49%
+    height: auto
+
+.copy-item
+  cursor: pointer
+  color: $accent
+
+  svg
+    height: 1.1em
+    width: 1.1em
+    stroke: $accent
+    vertical-align: middle

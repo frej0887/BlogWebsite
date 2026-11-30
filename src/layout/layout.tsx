@@ -50,10 +50,7 @@ export const Header = () => {
             toggled={mainMenuVisible}
           />
         </div>
-        <div
-          className={'mobile-item-list'}
-          style={mainMenuVisible ? {display: "flex"} : {display: "none"}}
-        >
+        <div className={'mobile-item-list' + (mainMenuVisible ? ' open' : '')}>
           {subMenuVisible ? subMenu : mainMenu}
         </div>
       </header>
@@ -66,10 +63,7 @@ export const Header = () => {
         </h1>
         {mainMenu}
       </div>
-      <div
-        className={"desktop-sub-items"}
-        style={subMenuVisible? {display: "flex"} : {display: "none"}}
-      >
+      <div className={'desktop-sub-items' + (subMenuVisible ? ' open' : '')}>
         {subMenu}
       </div>
     </header>
@@ -77,11 +71,10 @@ export const Header = () => {
 }
 
 export const Layout = () => {
-  const theme = useContext(LayoutContext);
   return (
     <>
       <Header/>
-      <div className={'content ' + (theme.is_mobile ? 'content-mobile' : 'content-desktop')}>
+      <div className={'content'}>
         <Outlet/>
       </div>
     </>

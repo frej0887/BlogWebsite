@@ -1,0 +1,38 @@
+@use '@styles' as *
+
+$field-height: 0.8rem
+
+.workhour-calculator
+  .user-settings
+    display: flex
+    justify-content: space-around
+
+  .setting-group
+    +flex-col
+
+    button, input
+      border: 0
+      margin: 0.1rem
+      width: 10rem
+
+  .week-table
+    display: flex
+
+  .field
+    width: 8rem
+    height: $field-height
+    cursor: cell
+
+  .tableHeader, .tableHeader *
+    font-weight: bold
+    user-select: none
+    cursor: pointer
+
+  .day-header
+    text-align: center
+
+  .timeField
+    user-select: none
+    width: 4rem
+    height: $field-height * 4
+    align-content: center

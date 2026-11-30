@@ -1,4 +1,5 @@
 import {numToSymbol, RecipeUnits} from "../constants.ts";
+import './Recipe.sass'
 import {MyHeader1, MyHeader2, MyLink, MyOuter, MyText} from "./SingleProjectComponents.tsx";
 
 type IngredientsProps = {
@@ -15,13 +16,13 @@ type RecipeProps = {
 }
 
 const tableCheckmark = () =>
-  <td><input type={'checkbox'} style={{marginInline: '1rem'}}/></td>
+  <td><input type={'checkbox'}/></td>
 
 export const MyIngredient = ({count, unit, item}: IngredientsProps) =>
   <tr>
     {tableCheckmark()}
-    <td style={{width: '1.2rem'}}><p>{numToSymbol(count)}</p></td>
-    <td style={{width: '1.2rem'}}><p>{unit}</p></td>
+    <td className={'recipe-amount'}><p>{numToSymbol(count)}</p></td>
+    <td className={'recipe-amount'}><p>{unit}</p></td>
     <td><p>{item}</p></td>
   </tr>
 
@@ -37,11 +38,11 @@ export const MyRecipe = ({title, originalRecipe, note, instructions, ingredients
     {originalRecipe ? <MyLink href={originalRecipe}>Original recipe</MyLink> : <></>}
     {note ? <MyText>{note}</MyText> : <></>}
     <MyHeader2>Ingredients</MyHeader2>
-    <table>
+    <table className={'recipe-table'}>
       {ingredients.map(MyIngredient)}
     </table>
     <MyHeader2>Instructions</MyHeader2>
-    <table>
+    <table className={'recipe-table'}>
       {instructions.map(MyInstruction)}
     </table>
   </MyOuter>

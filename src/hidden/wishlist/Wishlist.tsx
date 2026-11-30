@@ -34,7 +34,7 @@ const ReadOnlyWishlist = ({wishes}: ReadOnlyWishlistProps) => {
                 }
               </div>
               {link
-                ? <a href={link} target={"_blank"}>
+                ? <a href={link} target={"_blank"} rel={"noopener noreferrer"}>
                   <button>Link</button>
                 </a>
                 : <></>

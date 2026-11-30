@@ -1,4 +1,3 @@
-import './App.sass'
 import {useMediaQuery} from 'react-responsive';
 import {BrowserRouter, Routes, Route} from "react-router-dom";
 import {Home} from "./pages/Home.tsx";
@@ -13,7 +12,7 @@ import Wishlist from "./hidden/wishlist/Wishlist.tsx";
 
 function App() {
   const isLaptop = useMediaQuery({
-    query: "(min-width: 800px)",
+    query: "(min-width: 800px)", // keep in sync with $bp-desktop in styles/_tokens.sass
   });
 
   const context = {is_mobile: !isLaptop};

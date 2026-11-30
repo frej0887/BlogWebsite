@@ -13,17 +13,16 @@ type UserSettingsProps = {
 export const UserSettingsComponent = ({setSelectedSetting, clearSelectedSetting, calculate, setWorkingHours}: UserSettingsProps) => {
   const weekdayContext = useContext(WeekdayContext);
 
-  const baseStyle = {border: 0, margin: "0.1rem", width: "10rem"};
   const colorStyle = (currentSetting?: UserSetting) => {
     if (!currentSetting) return { backgroundColor: "#666666" }
     return { backgroundColor: userSettingToString(currentSetting) }
   }
   const selectedStyle = (setting?: UserSetting) =>
-    weekdayContext.selectedSetting == setting ? {...colorStyle(setting), ...baseStyle} : baseStyle;
+    weekdayContext.selectedSetting == setting ? colorStyle(setting) : undefined;
 
   return (
-    <div style={{display: 'flex', justifyContent: 'space-around'}}>
-      <div style={{display: 'flex', flexDirection: 'column'}}>
+    <div className={'user-settings'}>
+      <div className={'setting-group'}>
         <div>Weekly</div>
         <button
           style={selectedStyle(UserSetting.NoWeekly)}
@@ -36,7 +35,7 @@ export const UserSettingsComponent = ({setSelectedSetting, clearSelectedSetting,
           Meh
         </button>
       </div>
-      <div style={{display: 'flex', flexDirection: 'column'}}>
+      <div className={'setting-group'}>
         <div>This week</div>
         <button
           style={selectedStyle(UserSetting.YesThis)}
@@ -49,7 +48,7 @@ export const UserSettingsComponent = ({setSelectedSetting, clearSelectedSetting,
           No
         </button>
       </div>
-      <div style={{display: 'flex', flexDirection: 'column'}}>
+      <div className={'setting-group'}>
         <div>Meta</div>
         <button
           style={selectedStyle(undefined)}
@@ -57,10 +56,10 @@ export const UserSettingsComponent = ({setSelectedSetting, clearSelectedSetting,
           Delete
         </button>
       </div>
-      <div style={{display: 'flex', flexDirection: 'column'}}>
+      <div className={'setting-group'}>
         <div>Meta</div>
-        <input style={baseStyle} type={'number'} defaultValue={37} onChange={(event) => setWorkingHours(parseFloat(event.target.value))}/>
-        <button style={baseStyle} onClick={calculate}>Calculate</button>
+        <input type={'number'} defaultValue={37} onChange={(event) => setWorkingHours(parseFloat(event.target.value))}/>
+        <button onClick={calculate}>Calculate</button>
       </div>
     </div>
   )

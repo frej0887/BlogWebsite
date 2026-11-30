@@ -1,0 +1,27 @@
+@use '@styles' as *
+
+h2, h3
+  margin-top: $space-xl
+  margin-bottom: $space-sm
+
+.content > h1
+  font-size: $font-h1
+
+h2
+  font-size: $font-h2
+
+h3
+  font-size: $font-h3
+
+p, li
+  margin-bottom: $space-sm
+  font-size: $font-body
+
+// Links inside page content
+.content a
+  &:link
+    color: $accent
+  &:visited, &:active
+    color: $accent-visited
+  &:hover
+    color: $accent-hover

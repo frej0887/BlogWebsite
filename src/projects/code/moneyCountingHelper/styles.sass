@@ -1,54 +1,46 @@
-@use '../../../styles/colors.sass' as *
+@use '@styles' as *
 
+// Generic button/table styles live in styles/base; only counter-specific rules here
+.money-counter
+  td
+    *
+      border: none
+      border-radius: $radius-sm
 
-th:first-child, td:first-child
-  text-align: left
+    // min-width: 0 lets the square size win over the site-wide 4em button min-width.
+    // Size is in rem so the bigger +/- text doesn't grow the button.
+    button
+      width: 2rem
+      min-width: 0
+      height: 2rem
+      padding: 0
+      font-size: 1.4em
+      line-height: 1
 
-th:last-child, td:last-child
-  text-align: center
-  margin-left: 1em
+    input
+      width: 3em
+      height: 1.5em
+      text-align: center
+      background: $input
 
-.mobile table
-  margin-left: auto
-  margin-right: auto
+  table
+    margin-inline: auto
 
-td
-  *
-    border: none
-    border-radius: 3px
-    font-size: 1em
-    margin-left: 1em
+  // Tighter spacing between the -, input and + on small screens
+  +mobile
+    td *
+      margin-left: $space-sm
 
-  button
-    width: 2em
-    height: 2em
-    background: $main-60
-
-  input
-    width: 3em
-    height: 1.5em
-    text-align: center
-    background: $main-80
-
-button
-  min-width: 4em
-  height: 2em
-  background: $main-60
-  border: none
-  border-radius: 3px
-  font-size: 1em
-
-button.danger
-  background: $contrast-70
-
-div.desktop
-  display: flex
-
-  >button
-    margin-top: 2em
-    margin-left: 2em
-
-div.mobile
-  >button
+  > button
     margin-left: 1em
     margin-top: 1em
+
+  +desktop
+    display: flex
+
+    table
+      margin-inline: 0
+
+    > button
+      margin-top: 2em
+      margin-left: 2em

@@ -4,6 +4,12 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    alias: {
+      // lets sass files write `@use '@styles' as *` from any folder
+      '@styles': '/src/styles',
+    },
+  },
   server: {
     proxy: {
       '/wishes_api': {

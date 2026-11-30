@@ -1,26 +1,14 @@
-@use '../styles/colors.sass' as *
-
-*
-  margin: 0
-  font-family: sans-serif
-
-a
-  text-decoration: inherit
-
-p>a
-  color: $main-50
+@use '@styles' as *
 
 header
   text-align: center
-  background: $main-50
-  background: $main-50
-  background: $main-50
+  background: $accent
   font-size: 1.3em
   user-select: none
-  padding-left: 1rem
+  padding-left: $space-md
 
   *
-    color: $main-0
+    color: $text-on-accent
 
   h2
     font-weight: normal
@@ -29,7 +17,7 @@ header
   svg
     height: 1em
     width: 1em
-    fill: $main-0
+    fill: $text-on-accent
     vertical-align: middle
 
   .open-menu-button
@@ -37,94 +25,48 @@ header
     display: flex
     align-items: center
 
+  // Mobile: title + hamburger, menu drops down underneath
   .mobile-header
     display: flex
     justify-content: space-between
     align-items: center
 
   .mobile-item-list
+    display: none
     flex-direction: column
     align-items: flex-end
     padding-right: 1em
     padding-bottom: 1em
 
+    &.open
+      display: flex
+
     h2
       margin-top: 0.4em
       margin-bottom: 0.4em
 
+  // Desktop: one row of links, projects submenu as a second row
   .desktop-items
     display: flex
     align-items: center
 
     h2
-      margin: 1em 1em
+      margin: 1em
 
   .desktop-sub-items
+    display: none
     padding-bottom: 0.5em
-    flex-direction: row
     justify-content: center
 
+    &.open
+      display: flex
+
     h2
-      margin: 0.5rem 1rem
+      margin: $space-sm $space-md
 
-.content-mobile
-  margin: 0.5rem 1rem
+.content
+  margin: $space-sm $space-md
 
-.content-desktop
-  margin: 1em auto
-  max-width: 60em
-
-#image
-  display: flex
-  justify-content: center
-  align-content: center
-
-  img
-    height: auto
-
-  .image-mobile
-    width: 100%
-
-  .image-desktop
-    width: 80%
-
-
-#double-image
-  display: flex
-  justify-content: space-between
-
-  img
-    height: auto
-
-  .image-mobile
-    width: 49%
-
-  .image-desktop
-    width: 49%
-
-
-h2, h3
-  margin-top: 2rem
-  margin-bottom: 0.5rem
-
-.content > h1
-  font-size: 2.4rem
-
-h2
-  font-size: 1.9rem
-
-h3
-  font-size: 1.5rem
-
-p, li
-  margin-bottom: 0.5rem
-  font-size: 1.2rem
-
-span.copy-item
-  cursor: pointer
-  color: $main-50
-  svg
-    height: 1.1em
-    width: 1.1em
-    stroke: $main-50
-    vertical-align: middle
+  +desktop
+    margin: 1em auto
+    max-width: $content-max-width

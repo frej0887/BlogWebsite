@@ -1,0 +1,60 @@
+import {useState} from "react";
+import {deleteWish, editWish} from "./ApiCalls.ts";
+
+type EditWishComponentProps = {
+  userName: string;
+  id: number;
+  initTitle: string,
+  initImageLink: string,
+  initLink: string,
+  initNote: string
+}
+
+const EditWishComponent = ({userName, id, initImageLink, initLink, initNote, initTitle}: EditWishComponentProps) => {
+  const [title, setTitle] = useState(initTitle)
+  const [imageLink, setImageLink] = useState(initImageLink)
+  const [link, setLink] = useState(initLink)
+  const [note, setNote] = useState(initNote)
+
+
+  return (
+    <div style={{display: "flex", gap: 15, marginTop: "0.5em", marginBottom: "2em"}} key={title}>
+      <img src={imageLink} style={{width: '30%'}} alt={`Image of ${title}`}/>
+      <div style={{display: "flex", flexDirection: "column", justifyContent: "space-between"}}>
+        <p>Title</p>
+        <input type={"text"} value={title} onChange={e => setTitle(e.target.value)}/>
+
+        <p>Link</p>
+        <input type={"text"} value={link} onChange={e => setLink(e.target.value)}/>
+
+        <p>Image link</p>
+        <input type={"text"} value={imageLink} onChange={e => setImageLink(e.target.value)}/>
+
+        <p>Note</p>
+        <input type={"text"} value={note} onChange={e => setNote(e.target.value)}/>
+
+        <div style={{display: "flex", gap: 15, marginTop: "0.5em"}} key={title}>
+          <button
+            style={{cursor: 'pointer'}}
+            onClick={() => {
+              editWish(userName, id, title, imageLink, link, note)
+                .then(() => console.log("Edited"))
+            }}>
+            Save
+          </button>
+          <button
+            className={'danger'}
+            style={{cursor: 'pointer'}}
+            onClick={() => {
+              deleteWish(userName, id)
+                .then(() => console.log("Deleted"))
+            }}>
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default EditWishComponent

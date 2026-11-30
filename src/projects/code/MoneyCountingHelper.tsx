@@ -42,7 +42,7 @@ export const MoneyCountingHelper = () => {
         </tr>
       </tbody>
     </table>
-    <button onClick={reset}>Reset</button>
+    <button className={'danger'} onClick={reset}>Reset</button>
     </div>
   )
 }

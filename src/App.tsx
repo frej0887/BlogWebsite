@@ -8,7 +8,7 @@ import {About} from "./pages/About.tsx";
 import {NoPage} from "./pages/NoPage.tsx";
 import {LayoutContext} from './contexts.tsx';
 import {SingleProject} from "./pages/SingleProject.tsx";
-import Wishlist from "./hidden/Wishlist.tsx";
+import Wishlist from "./hidden/wishlist/Wishlist.tsx";
 
 
 function App() {

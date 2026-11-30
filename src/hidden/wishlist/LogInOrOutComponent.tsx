@@ -19,19 +19,27 @@ const LogInComponent = ({savedUserName, loginError, logIn}: LogInComponentProps)
     <>
       <MyText>Input your name to see the list.</MyText>
       <MyNote>Text me if you think you should have access.</MyNote>
-      <div style={{display: "flex", gap: 15, marginTop: "0.5em", marginBottom: "1em"}}>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault()
+          logIn(name)
+        }}
+        style={{display: "flex", gap: 15, marginTop: "0.5em", marginBottom: "1em"}}
+      >
         <input
           type={'text'}
+          name={'username'}
+          autoComplete={'username'}
           onChange={(e) => setName(e.target.value)}
           value={name}
           autoFocus={true}
         />
         <button
-          onClick={() => logIn(name)}
+          type={'submit'}
           style={{cursor: 'pointer'}}
         >Log in
         </button>
-      </div>
+      </form>
       {loginError
         ? <MyNote>{loginError}</MyNote>
         : <></>

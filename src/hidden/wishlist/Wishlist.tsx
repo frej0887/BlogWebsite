@@ -3,6 +3,7 @@ import {MyHeader1, MyNote, MyText} from "../../components/SingleProjectComponent
 import LogInOrOutComponent from "./LogInOrOutComponent.tsx";
 import EditWishComponent from "./EditWishComponent.tsx";
 import AddWishComponent from "./AddWish.tsx";
+import { useLocalStorage } from 'usehooks-ts'
 
 export type Wish = {
   id: number,
@@ -14,7 +15,7 @@ export type Wish = {
 
 const Wishlist = () => {
   const [wishes, setWishes] = useState<Wish[]>([])
-  const [userName, setUserName] = useState('')
+  const [userName, setUserName, removeUserName] = useLocalStorage('username', '')
   const [isAdmin, setIsAdmin] = useState(false)
   const [isLoggedIn, setIsLoggedIn] = useState(false)
 
@@ -73,11 +74,12 @@ const Wishlist = () => {
     <>
       <MyHeader1>Wishlist</MyHeader1>
       <LogInOrOutComponent
-        userName={userName}
         isAdmin={isAdmin}
         isLoggedIn={isLoggedIn}
         setIsLoggedIn={setIsLoggedIn}
-        setUserName={setUserName}
+        savedUserName={userName}
+        saveUserName={setUserName}
+        clearUserName={removeUserName}
         setIsAdmin={setIsAdmin}
         setWishes={setWishes}
       />

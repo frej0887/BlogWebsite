@@ -1,27 +1,45 @@
 import {MyNote, MyText} from "../../components/SingleProjectComponents.tsx";
 import {fetchIsAdmin, fetchWishes} from "./ApiCalls.ts";
 import type {Wish} from "./Wishlist.tsx";
+import {useState} from "react";
 
 type LogInOrOutPanelProps = {
   isAdmin: boolean;
   isLoggedIn: boolean;
-  userName: string;
   setIsAdmin: (isAdmin: boolean) => void;
   setIsLoggedIn: (isLoggedIn: boolean) => void;
-  setUserName: (name: string) => void;
+  savedUserName: string;
+  saveUserName: (name: string) => void;
+  clearUserName: () => void;
   setWishes: (wishes: Wish[]) => void;
 }
 
-const LogInOrOutComponent = ({
-                           isAdmin,
-                           isLoggedIn,
-                           userName,
-                           setIsAdmin,
-                           setIsLoggedIn,
-                           setUserName,
-                           setWishes
-                         }: LogInOrOutPanelProps) => {
+const LogInOrOutComponent = (
+  {
+    isAdmin,
+    setIsAdmin,
+    isLoggedIn,
+    setIsLoggedIn,
+    savedUserName,
+    saveUserName,
+    clearUserName,
+    setWishes
+  }: LogInOrOutPanelProps) => {
   const LogInComponent = () => {
+    const [name, setName] = useState(savedUserName);
+
+    const logIn = async () => {
+      const {wishes, loggedIn} = await fetchWishes(name)
+      setWishes(wishes)
+      setIsLoggedIn(loggedIn)
+      setIsAdmin(await fetchIsAdmin(name))
+      saveUserName(name)
+    }
+
+    if (!isLoggedIn && savedUserName) {
+      logIn().then(() => console.log("Successfully logged in!"));
+    }
+
     return (
       <>
         <MyText>Input your name to see the list.</MyText>
@@ -32,18 +50,13 @@ const LogInOrOutComponent = ({
             onChange={(e) => {
               setIsAdmin(false)
               setIsLoggedIn(false)
-              setUserName(e.target.value)
+              setName(e.target.value)
             }}
-            value={userName}
+            value={name}
             autoFocus={true}
           />
           <button
-            onClick={async () => {
-              const {wishes, loggedIn} = await fetchWishes(userName)
-              setWishes(wishes)
-              setIsLoggedIn(loggedIn)
-              setIsAdmin(await fetchIsAdmin(userName))
-            }}
+            onClick={async () => logIn()}
             style={{cursor: 'pointer'}}
           >Log in
           </button>
@@ -56,12 +69,13 @@ const LogInOrOutComponent = ({
       <button
         className={"danger"}
         onClick={() => {
-          setUserName("");
+          clearUserName();
           setIsLoggedIn(false);
-          setIsAdmin(false)
+          setIsAdmin(false);
         }}
         style={{cursor: 'pointer'}}
-      >Log out
+      >
+        Log out
       </button>
     )
   }

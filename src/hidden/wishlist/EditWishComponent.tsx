@@ -1,5 +1,6 @@
 import {useState} from "react";
 import {deleteWish, editWish} from "./ApiCalls.ts";
+import {wishImageStyle} from "./wishStyles.ts";
 
 type EditWishComponentProps = {
   userName: string;
@@ -20,6 +21,8 @@ const EditWishComponent = ({userName, id, initImageLink, initLink, initNote, ini
   const hasChanges =
     title !== initTitle || imageLink !== initImageLink || link !== initLink || note !== initNote
 
+  const hasTitle = title.trim() !== ''
+
   const restoreOriginalValues = () => {
     setTitle(initTitle)
     setImageLink(initImageLink)
@@ -29,9 +32,8 @@ const EditWishComponent = ({userName, id, initImageLink, initLink, initNote, ini
 
   return (
     <div style={{display: "flex", gap: 15, marginTop: "0.5em", marginBottom: "2em"}} key={id}>
-      <img src={imageLink} style={{width: '30%'}} alt={`Image of ${title}`}/>
-      <div style={{display: "flex", flexDirection: "column", justifyContent: "space-between"}}>
-        <p>Title</p>
+      <div style={{display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1}}>
+        <p>Title <span className={'required'}>*</span></p>
         <input type={"text"} value={title} onChange={e => setTitle(e.target.value)}/>
 
         <p>Link</p>
@@ -45,7 +47,8 @@ const EditWishComponent = ({userName, id, initImageLink, initLink, initNote, ini
 
         <div style={{display: "flex", gap: 15, marginTop: "0.5em"}} key={title}>
           <button
-            style={{cursor: 'pointer'}}
+            style={{cursor: hasTitle ? 'pointer' : 'not-allowed'}}
+            disabled={!hasTitle}
             onClick={async () => {
               try {
                 await editWish(userName, id, title, imageLink, link, note)
@@ -77,6 +80,10 @@ const EditWishComponent = ({userName, id, initImageLink, initLink, initNote, ini
           </button>
         </div>
       </div>
+      {imageLink
+        ? <img src={imageLink} style={wishImageStyle} alt={`Image of ${title}`}/>
+        : <></>
+      }
     </div>
   )
 }

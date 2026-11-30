@@ -62,18 +62,19 @@ const LogOutComponent = ({logOut}: LogOutComponentProps) => {
 }
 
 const LogInOrOutComponent = (props: LogInOrOutPanelProps) => {
-  const {isAdmin, isLoggedIn} = props
+  const {isAdmin, isLoggedIn, savedUserName} = props
 
+  // Keyed on the saved name so the input resets when it changes (e.g. cleared on log out)
   if (isAdmin)
     return (
       <>
-        <LogInComponent {...props}/>
+        <LogInComponent key={savedUserName} {...props}/>
         <LogOutComponent {...props}/>
       </>
     )
   if (isLoggedIn)
     return <LogOutComponent {...props}/>
-  return <LogInComponent {...props}/>
+  return <LogInComponent key={savedUserName} {...props}/>
 }
 
 export default LogInOrOutComponent;

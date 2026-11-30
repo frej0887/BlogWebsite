@@ -4,6 +4,7 @@ import {MyHeader1, MyNote, MyText} from "../../components/SingleProjectComponent
 import LogInOrOutComponent from "./LogInOrOutComponent.tsx";
 import EditWishComponent from "./EditWishComponent.tsx";
 import AddWishComponent from "./AddWish.tsx";
+import {wishImageStyle} from "./wishStyles.ts";
 import { useLocalStorage } from 'usehooks-ts'
 
 export type Wish = {
@@ -24,8 +25,7 @@ const ReadOnlyWishlist = ({wishes}: ReadOnlyWishlistProps) => {
       {wishes.map(({title, link, image_link, note}) => {
         return (
           <div style={{display: "flex", gap: 15, marginTop: "0.5em", marginBottom: "2em"}} key={title}>
-            <img src={image_link} style={{width: '30%'}} alt={`Image of ${title}`}/>
-            <div style={{display: "flex", flexDirection: "column", justifyContent: "space-between"}}>
+            <div style={{display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1}}>
               <div>
                 <MyText>{title}</MyText>
                 {note
@@ -33,10 +33,17 @@ const ReadOnlyWishlist = ({wishes}: ReadOnlyWishlistProps) => {
                   : <></>
                 }
               </div>
-              <a href={link} target={"_blank"}>
-                <button style={{cursor: 'pointer'}}>Link</button>
-              </a>
+              {link
+                ? <a href={link} target={"_blank"}>
+                  <button style={{cursor: 'pointer'}}>Link</button>
+                </a>
+                : <></>
+              }
             </div>
+            {image_link
+              ? <img src={image_link} style={wishImageStyle} alt={`Image of ${title}`}/>
+              : <></>
+            }
           </div>
         )
       })}

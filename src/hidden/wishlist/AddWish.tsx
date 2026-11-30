@@ -1,6 +1,7 @@
 import {useState} from "react";
 import {addWish} from "./ApiCalls.ts";
 import {MyHeader2} from "../../components/SingleProjectComponents.tsx";
+import {wishImageStyle} from "./wishStyles.ts";
 
 type AddWishComponentProps = {
   userName: string;
@@ -13,7 +14,8 @@ const AddWishComponent = ({userName, onWishAdded}: AddWishComponentProps) => {
   const [link, setLink] = useState('')
   const [note, setNote] = useState('')
 
-  const hasInput = title !== '' || imageLink !== '' || link !== '' || note !== ''
+  const hasTitle = title.trim() !== ''
+  const hasInput =title !== '' || imageLink !== '' || link !== '' || note !== ''
 
   const clearFields = () => {
     setTitle('')
@@ -26,9 +28,8 @@ const AddWishComponent = ({userName, onWishAdded}: AddWishComponentProps) => {
     <>
       <MyHeader2>Add new wish</MyHeader2>
       <div style={{display: "flex", gap: 15, marginTop: "0.5em", marginBottom: "2em"}}>
-        <img src={imageLink} style={{width: '30%'}} alt={`Image comes with valid image url`}/>
-        <div style={{display: "flex", flexDirection: "column", justifyContent: "space-between"}}>
-          <p>Title</p>
+        <div style={{display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1}}>
+          <p>Title <span className={'required'}>*</span></p>
           <input type={"text"} value={title} onChange={e => setTitle(e.target.value)}/>
 
           <p>Link</p>
@@ -42,7 +43,8 @@ const AddWishComponent = ({userName, onWishAdded}: AddWishComponentProps) => {
 
           <div style={{display: "flex", gap: 15, marginTop: "0.5em"}}>
             <button
-              style={{cursor: 'pointer'}}
+              style={{cursor: hasTitle ? 'pointer' : 'not-allowed'}}
+              disabled={!hasTitle}
               onClick={async () => {
                 try {
                   await addWish(userName, title, imageLink, link, note)
@@ -63,6 +65,10 @@ const AddWishComponent = ({userName, onWishAdded}: AddWishComponentProps) => {
             </button>
           </div>
         </div>
+        {imageLink
+          ? <img src={imageLink} style={wishImageStyle} alt={`Image comes with valid image url`}/>
+          : <></>
+        }
       </div>
     </>
   )

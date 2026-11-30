@@ -20,9 +20,15 @@ export const Header = () => {
       <h2 onClick={() => setMainMenuVisible(false)}>
         <Link to="/">Home</Link>
       </h2>
-      <h2 onClick={() => setSubMenuVisible(!subMenuVisible)} className={"open-menu-button"}>
+      <h2
+        onClick={() => setSubMenuVisible(!subMenuVisible)}
+        className={"open-menu-button"}
+      >
         Projects
-        <ReactSVG src="../icons/down-arrow.svg" wrapper={'span'}/>
+        <ReactSVG
+          src="../icons/down-arrow.svg"
+          wrapper={'span'}
+        />
       </h2>
       <h2 onClick={() => setMainMenuVisible(false)}>
         <Link to="/about">About</Link>
@@ -33,7 +39,10 @@ export const Header = () => {
   const subMenu = (
     <>
       {projectList.map(({title, type}, key) => (
-        <h2 key={key}><Link to={"/" + type} onClick={() => closeMenus()}>{title}</Link></h2>
+        <h2 key={key}><Link
+          to={"/" + type}
+          onClick={() => closeMenus()}
+        >{title}</Link></h2>
       ))}
     </>
   );

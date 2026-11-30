@@ -23,7 +23,11 @@ export const ProjectList = () => {
         project.projectMapTypes.length == 0 ? <></> : <>
           <h1>{project.title}</h1>
           {project.projectMapTypes.map(({previewName, previewImage, previewText}) =>
-            <div className={'project-preview'} onClick={() => navigate(`/${type}/${slugify(previewName)}`)} key={previewName}>
+            <div
+              className={'project-preview'}
+              onClick={() => navigate(`/${type}/${slugify(previewName)}`)}
+              key={previewName}
+            >
               <div>
                 <h2>{previewName}</h2>
                 <p>{previewText}</p>

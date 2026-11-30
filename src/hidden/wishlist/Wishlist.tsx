@@ -62,10 +62,22 @@ const EditAbleWishlist = ({wishes, userName, refreshWishes}: EditAbleWishlistPro
     <div>
       {wishes.map(({title, link, image_link, note, id}) => {
         return (
-          <EditWishComponent key={id} userName={userName} id={id} initImageLink={image_link} initLink={link} initNote={note} initTitle={title} onWishDeleted={refreshWishes}/>
+          <EditWishComponent
+            key={id}
+            userName={userName}
+            id={id}
+            initImageLink={image_link}
+            initLink={link}
+            initNote={note}
+            initTitle={title}
+            onWishDeleted={refreshWishes}
+          />
         )
       })}
-      <AddWishComponent userName={userName} onWishAdded={refreshWishes}/>
+      <AddWishComponent
+        userName={userName}
+        onWishAdded={refreshWishes}
+      />
     </div>
   )
 }
@@ -85,7 +97,11 @@ type WishlistSelectorProps = {
 
 const WishlistSelector = ({wishes, userName, isAdmin, isLoggedIn, isEditing, refreshWishes}: WishlistSelectorProps) => {
   if (isAdmin && isEditing)
-    return <EditAbleWishlist wishes={wishes} userName={userName} refreshWishes={refreshWishes}/>
+    return <EditAbleWishlist
+      wishes={wishes}
+      userName={userName}
+      refreshWishes={refreshWishes}
+    />
   if (isLoggedIn && (wishes === undefined || wishes.length == 0))
     return <NotAbleWishlist/>
   return <ReadOnlyWishlist wishes={wishes}/>
@@ -161,7 +177,14 @@ const Wishlist = () => {
       }
 
       <div>
-        <WishlistSelector wishes={wishes} userName={userName} isAdmin={isAdmin} isLoggedIn={isLoggedIn} isEditing={isEditing} refreshWishes={refreshWishes}/>
+        <WishlistSelector
+          wishes={wishes}
+          userName={userName}
+          isAdmin={isAdmin}
+          isLoggedIn={isLoggedIn}
+          isEditing={isEditing}
+          refreshWishes={refreshWishes}
+        />
       </div>
     </div>
   )

@@ -16,12 +16,24 @@ export const MyImageCarousel = ({slideImages}: ImageCarouselProps) => {
   const theme = useContext(LayoutContext);
 
   return (
-    <div className={'carousel'} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
-      <Slide transitionDuration={250} arrows={theme.is_mobile ? false : hovered} canSwipe={true} indicators={true}>
+    <div
+      className={'carousel'}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <Slide
+        transitionDuration={250}
+        arrows={theme.is_mobile ? false : hovered}
+        canSwipe={true}
+        indicators={true}
+      >
         {slideImages.map((slideImage, index) => {
           return (
             <div key={index}>
-              <div className={'carousel-slide'} style={{backgroundImage: `url(../images/${slideImage.src})`}}>
+              <div
+                className={'carousel-slide'}
+                style={{backgroundImage: `url(../images/${slideImage.src})`}}
+              >
                 {slideImage.caption ? <span className={'carousel-caption'}>{slideImage.caption}</span> : null}
               </div>
             </div>

@@ -78,8 +78,7 @@ export const FieldColumn = (name: string, weekday: number) => {
 
   return (
     <div key={weekday}>
-      <div
-        className={"tableHeader day-header"}>
+      <div className={"tableHeader day-header"}>
         <div onClick={() => weekdayContextDispatch.toggleWeekdayVisibility(weekday)}>
           {name}
         </div>

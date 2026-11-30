@@ -53,13 +53,15 @@ const EditWishComponent = ({userName, id, initImageLink, initLink, initNote, ini
               } catch (error) {
                 console.error("Could not edit wish", error)
               }
-            }}>
+            }}
+          >
             Save
           </button>
           <button
             className={'danger'}
             disabled={!hasChanges}
-            onClick={restoreOriginalValues}>
+            onClick={restoreOriginalValues}
+          >
             Restore
           </button>
           <button
@@ -71,13 +73,18 @@ const EditWishComponent = ({userName, id, initImageLink, initLink, initNote, ini
               } catch (error) {
                 console.error("Could not delete wish", error)
               }
-            }}>
+            }}
+          >
             Delete
           </button>
         </div>
       </div>
       {imageLink
-        ? <img src={imageLink} className={'wish-image'} alt={`Image of ${title}`}/>
+        ? <img
+          src={imageLink}
+          className={'wish-image'}
+          alt={`Image of ${title}`}
+        />
         : <></>
       }
     </div>

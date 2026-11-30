@@ -54,21 +54,22 @@ export const Dinosaur = () => {
         the dinosaur in the un-lacquered hole to let me lacquer everything in one go and let everything dry.
       </MyText>
       <MyHeader2>Newly learned techniques</MyHeader2>
-      <MyText>The smooth transition between red and yellow is made by putting both yellow and red on a flat brush on the
-        same time on
-        each end. In this case, the red is a lot stronger, I needed to add significantly more yellow than red to the
-        brush.
-        Simply brush with the flat side adjusting the other so it mixes the wanted amount. </MyText>
+      <MyText>
+        The smooth transition between red and yellow is made by putting both yellow and red on a flat brush on the
+        same time on each end. In this case, the red is a lot stronger, I needed to add significantly more yellow than
+        red to the brush.
+        Simply brush with the flat side adjusting the other so it mixes the wanted amount.
+      </MyText>
       <MyHeader1>My experience</MyHeader1>
       <MyText>The funny shape of the watering can it not the most practical, but the design is always a joy to look
         at.</MyText>
       <MyImageCarousel slideImages={[
-        {src:'watering_can/front.jpg'},
-        {src:'watering_can/front2.jpg'},
-        {src:'watering_can/left.jpg'},
-        {src:'watering_can/right.jpg'},
-        {src:'watering_can/wateringcan_before.jpg', caption: 'The old and bland dinosaur-shaped watering can'},
-        {src:'watering_can/eater_of_worlds.jpg', caption: 'Eater of worlds!'},
+        {src: 'watering_can/front.jpg'},
+        {src: 'watering_can/front2.jpg'},
+        {src: 'watering_can/left.jpg'},
+        {src: 'watering_can/right.jpg'},
+        {src: 'watering_can/wateringcan_before.jpg', caption: 'The old and bland dinosaur-shaped watering can'},
+        {src: 'watering_can/eater_of_worlds.jpg', caption: 'Eater of worlds!'},
       ]}/>
     </MyOuter>
   )

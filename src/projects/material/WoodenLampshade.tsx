@@ -28,7 +28,8 @@ export const WoodenLampshade = () => {
         img1={{
           src: 'wooden_lampshade/done.jpg',
           alt: 'Lampshade turned on',
-        }} img2={{
+        }}
+        img2={{
         src: 'wooden_lampshade/done_off.jpg',
         alt: 'Lampshade turned off',
       }}
@@ -228,7 +229,8 @@ export const WoodenLampshade = () => {
         img1={{
           src: 'wooden_lampshade/crack_front.jpg',
           alt: 'Lampshade crack 1',
-        }} img2={{
+        }}
+        img2={{
           src: 'wooden_lampshade/crack_back.jpg',
           alt: 'Lampshade crack 2',
         }}

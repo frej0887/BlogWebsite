@@ -96,13 +96,7 @@ export const WorkhourCalculator = () => {
 
   return (
     <div className={'workhour-calculator'}>
-      <WeekdayContext value={{
-        usedWeekdays,
-        selectedStart,
-        selectedEnd,
-        selectedSetting,
-        rules,
-      }}>
+      <WeekdayContext value={{usedWeekdays, selectedStart, selectedEnd, selectedSetting, rules}}>
         <WeekdayContextDispatch value={{
           toggleWeekdayVisibility,
           setSelectedStart,
@@ -112,7 +106,12 @@ export const WorkhourCalculator = () => {
           addToRules,
           removeFromRules,
         }}>
-          <UserSettingsComponent setSelectedSetting={setSelectedSetting} calculate={calculate} clearSelectedSetting={clearSelectedSetting} setWorkingHours={setWorkingHours} />
+          <UserSettingsComponent
+            setSelectedSetting={setSelectedSetting}
+            calculate={calculate}
+            clearSelectedSetting={clearSelectedSetting}
+            setWorkingHours={setWorkingHours}
+          />
           <Table/>
         </WeekdayContextDispatch>
       </WeekdayContext>

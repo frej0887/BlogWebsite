@@ -3,7 +3,7 @@ import 'react-slideshow-image/dist/styles.css'
 import './SingleProjectComponents.sass'
 import copy from 'copy-to-clipboard';
 import {ReactSVG} from "react-svg";
-import { Tooltip } from 'react-tooltip'
+import {Tooltip} from 'react-tooltip'
 import {externalLinkProps} from "../tools.ts";
 
 
@@ -70,7 +70,8 @@ export const MyDoubleImage = ({img1, img2}: DoubleImgProps) =>
 export const MyText = ({children}: Props) => <p className={'project-text'}>{children}</p>;
 // text-align had no effect on an inline <i>, so no styling is needed here
 export const MyNote = ({children}: Props) => <i>Note: {children}</i>;
-export const MyLink = ({href, children}: PropsWithChildren<AProps>) => <a href={href} {...externalLinkProps(href)}> {children}</a>;
+export const MyLink = ({href, children}: PropsWithChildren<AProps>) => <a
+  href={href} {...externalLinkProps(href)}> {children}</a>;
 export const MyOuter = ({children}: PropsWithChildren<Props>) => <>{children}</>;
 export const MyList = ({children}: ListProps) => <ul>{children}</ul>;
 export const MyListItem = ({note, children}: PropsWithChildren<MyListItemProps>) => {
@@ -80,7 +81,9 @@ export const MyListItem = ({note, children}: PropsWithChildren<MyListItemProps>)
 }
 export const MyEmail = ({href, children}: PropsWithChildren<AProps>) => <a href={'mailto:' + href}> {children}</a>;
 export const MyCopyItem = ({src, alt}: ImgProps) => <>
-  <span onClick={() => copy(src)} className={'copy-item'}>{alt} <ReactSVG src="../icons/copy.svg" wrapper={'span'}/></span>
+  <span onClick={() => copy(src)} className={'copy-item'}>
+    {alt} <ReactSVG src="../icons/copy.svg" wrapper={'span'}/>
+  </span>
 </>
 export const MyMaterialList = ({materialListItems}: MyMaterialListProps) => {
   return (
@@ -89,8 +92,17 @@ export const MyMaterialList = ({materialListItems}: MyMaterialListProps) => {
       <MyList>
         {materialListItems.map(({text, note, link, optional}) => {
           const noteElm = note == undefined ? <></> : <><br/><i>{note}</i></>
-          const textElm = link == undefined ? <>{text}</> : <a href={link} {...externalLinkProps(link)}>{text}</a>
-          const optionalElm = optional == true ? <></> : <span className={'required'} data-tooltip-id="mandatory" data-tooltip-content="This item or similar is required" data-tooltip-place='top-start'> * </span>
+          const textElm = link == undefined ? <>{text}</> :
+            <a
+              href={link}
+              {...externalLinkProps(link)}
+            >{text}</a>
+          const optionalElm = optional == true ? <></> : <span
+            className={'required'}
+            data-tooltip-id="mandatory"
+            data-tooltip-content="This item or similar is required"
+            data-tooltip-place='top-start'
+          > * </span>
           return <li>{textElm}{optionalElm}{noteElm}</li>
         })}
       </MyList>

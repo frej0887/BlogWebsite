@@ -59,7 +59,10 @@ export const GalaxyBuds = () => {
       <MyText>Just for fun, I decided to open the other case. I could pry it open with a few <MyLink href={'https://www.ifixit.com/en-eu/products/ifixit-opening-picks-set-of-6'}>iFixit picks</MyLink> around the edge. In it I found a white paper-like substance which I assume is due to the water damage.</MyText>
       <MyImage src={'galaxy_buds/case_battery.jpg'} alt={'The just opened case'}/>
       <MyText>Unscrewing two screws and the battery reveals the full board. On here, I notice the red rectangle. This is most likely <MyLink href={'https://en.wikipedia.org/wiki/Liquid_contact_indicator'}>liquid contact indicator</MyLink> which is inside a lot of consumer electronics, to tell a repair person that the device was water damaged.</MyText>
-      <MyDoubleImage img1={{src: 'galaxy_buds/case_top.jpg', alt: 'The case where the PCB is clearly visible'}}  img2={{src: 'galaxy_buds/battery.jpg', alt: 'The battery with corruption'}}/>
+      <MyDoubleImage
+        img1={{src: 'galaxy_buds/case_top.jpg', alt: 'The case where the PCB is clearly visible'}}
+        img2={{src: 'galaxy_buds/battery.jpg', alt: 'The battery with corruption'}}
+      />
       <MyText>I also notice that we have some corrosion on one of the battery terminals, which together with the white stuff could explain why it doesn't charge.</MyText>
     </MyOuter>
   )

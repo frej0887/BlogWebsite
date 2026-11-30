@@ -21,7 +21,10 @@ export const Website = () => {
     <MyHeader2>SASS</MyHeader2>
     I just wanted to try it because it looked different than SCSS but still popular.
     <MyHeader2>The color</MyHeader2>
-    I am bad at html/css, so I found an example header online and stole it for first version of the website. To "avoid copying" I changed the example color slightly and just happened to like the color. <MyCopyItem src={'#1ABC9C'} alt={'#1ABC9C'}></MyCopyItem>
+    I am bad at html/css, so I found an example header online and stole it for first version of the website. To "avoid copying" I changed the example color slightly and just happened to like the color. <MyCopyItem
+      src={'#1ABC9C'}
+      alt={'#1ABC9C'}
+    ></MyCopyItem>
     <MyHeader2>The title</MyHeader2>
     I didn't know what to do for a title and decided start with a greeting as the title. The Obi-Wan Kenobi reference was just because "Hello" on it own was a bit boring
     <MyHeader2>The logo</MyHeader2>

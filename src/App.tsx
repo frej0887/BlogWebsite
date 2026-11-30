@@ -20,13 +20,34 @@ function App() {
     <LayoutContext.Provider value={context}>
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<Layout/>}>
-              <Route index element={<Home/>}/>
-              <Route path="about" element={<About/>}/>
-              <Route path="wishlist" element={<Wishlist/>}/>
-              <Route path=":type" element={<ProjectList/>}/>
-              <Route path=":type/:projectSlug" Component={SingleProject}/>
-              <Route path="*" element={<NoPage/>}/>
+            <Route
+              path="/"
+              element={<Layout/>}
+            >
+              <Route
+                index
+                element={<Home/>}
+              />
+              <Route
+                path="about"
+                element={<About/>}
+              />
+              <Route
+                path="wishlist"
+                element={<Wishlist/>}
+              />
+              <Route
+                path=":type"
+                element={<ProjectList/>}
+              />
+              <Route
+                path=":type/:projectSlug"
+                Component={SingleProject}
+              />
+              <Route
+                path="*"
+                element={<NoPage/>}
+              />
             </Route>
           </Routes>
         </BrowserRouter>

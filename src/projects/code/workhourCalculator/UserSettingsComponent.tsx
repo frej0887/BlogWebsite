@@ -26,12 +26,14 @@ export const UserSettingsComponent = ({setSelectedSetting, clearSelectedSetting,
         <div>Weekly</div>
         <button
           style={selectedStyle(UserSetting.NoWeekly)}
-          onClick={() => weekdayContext.selectedSetting == UserSetting.NoWeekly ? clearSelectedSetting() : setSelectedSetting(UserSetting.NoWeekly)}>
+          onClick={() => weekdayContext.selectedSetting == UserSetting.NoWeekly ? clearSelectedSetting() : setSelectedSetting(UserSetting.NoWeekly)}
+        >
           Hard no
         </button>
         <button
           style={selectedStyle(UserSetting.MaybeWeekly)}
-          onClick={() => weekdayContext.selectedSetting == UserSetting.MaybeWeekly ? clearSelectedSetting() : setSelectedSetting(UserSetting.MaybeWeekly)}>
+          onClick={() => weekdayContext.selectedSetting == UserSetting.MaybeWeekly ? clearSelectedSetting() : setSelectedSetting(UserSetting.MaybeWeekly)}
+        >
           Meh
         </button>
       </div>
@@ -39,12 +41,14 @@ export const UserSettingsComponent = ({setSelectedSetting, clearSelectedSetting,
         <div>This week</div>
         <button
           style={selectedStyle(UserSetting.YesThis)}
-          onClick={() => weekdayContext.selectedSetting == UserSetting.YesThis ? clearSelectedSetting() : setSelectedSetting(UserSetting.YesThis)}>
+          onClick={() => weekdayContext.selectedSetting == UserSetting.YesThis ? clearSelectedSetting() : setSelectedSetting(UserSetting.YesThis)}
+        >
           Yes
         </button>
         <button
           style={selectedStyle(UserSetting.NoThis)}
-          onClick={() => weekdayContext.selectedSetting == UserSetting.NoThis ? clearSelectedSetting() : setSelectedSetting(UserSetting.NoThis)}>
+          onClick={() => weekdayContext.selectedSetting == UserSetting.NoThis ? clearSelectedSetting() : setSelectedSetting(UserSetting.NoThis)}
+        >
           No
         </button>
       </div>
@@ -52,13 +56,18 @@ export const UserSettingsComponent = ({setSelectedSetting, clearSelectedSetting,
         <div>Meta</div>
         <button
           style={selectedStyle(undefined)}
-          onClick={clearSelectedSetting}>
+          onClick={clearSelectedSetting}
+        >
           Delete
         </button>
       </div>
       <div className={'setting-group'}>
         <div>Meta</div>
-        <input type={'number'} defaultValue={37} onChange={(event) => setWorkingHours(parseFloat(event.target.value))}/>
+        <input
+          type={'number'}
+          defaultValue={37}
+          onChange={(event) => setWorkingHours(parseFloat(event.target.value))}
+        />
         <button onClick={calculate}>Calculate</button>
       </div>
     </div>

@@ -46,9 +46,12 @@ const EditWishComponent = ({userName, id, initImageLink, initLink, initNote, ini
         <div style={{display: "flex", gap: 15, marginTop: "0.5em"}} key={title}>
           <button
             style={{cursor: 'pointer'}}
-            onClick={() => {
-              editWish(userName, id, title, imageLink, link, note)
-                .then(() => console.log("Edited"))
+            onClick={async () => {
+              try {
+                await editWish(userName, id, title, imageLink, link, note)
+              } catch (error) {
+                console.error("Could not edit wish", error)
+              }
             }}>
             Save
           </button>

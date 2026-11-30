@@ -21,7 +21,7 @@ export const fetchWishes = async (
     headers: authHeaders(bearerToken)
   })
   if (response.ok) {
-    const data = await response.json()
+    const data = await response.json() as {wishes: Wish[]}
     return {wishes: data.wishes, loggedIn: true};
   }
   return {wishes: [], loggedIn: false};
@@ -35,7 +35,7 @@ export const fetchIsAdmin = async (
     headers: authHeaders(bearerToken)
   });
   if (response.ok) {
-    const data = await response.json();
+    const data = await response.json() as {is_admin: boolean};
     console.log("Admin", data.is_admin);
     return data.is_admin
   }

@@ -124,7 +124,7 @@ const Wishlist = () => {
   // Log in once with the saved name when the page loads
   useEffect(() => {
     if (userName)
-      logIn(userName)
+      void logIn(userName)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

@@ -22,7 +22,7 @@ const LogInComponent = ({savedUserName, loginError, logIn}: LogInComponentProps)
       <form
         onSubmit={(e) => {
           e.preventDefault()
-          logIn(name)
+          void logIn(name)
         }}
         style={{display: "flex", gap: 15, marginTop: "0.5em", marginBottom: "1em"}}
       >

@@ -82,7 +82,6 @@ const EditWishComponent = ({userName, id, initImageLink, initLink, initNote, ini
 }
 /* TODO
 * Fix login funkynality
-* Edit/delete/add changes feedback
 */
 
 export default EditWishComponent

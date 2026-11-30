@@ -72,11 +72,12 @@ type WishlistSelectorProps = {
   userName: string;
   isAdmin: boolean;
   isLoggedIn: boolean;
+  isEditing: boolean;
   refreshWishes: () => Promise<void>;
 }
 
-const WishlistSelector = ({wishes, userName, isAdmin, isLoggedIn, refreshWishes}: WishlistSelectorProps) => {
-  if (isAdmin)
+const WishlistSelector = ({wishes, userName, isAdmin, isLoggedIn, isEditing, refreshWishes}: WishlistSelectorProps) => {
+  if (isAdmin && isEditing)
     return <EditAbleWishlist wishes={wishes} userName={userName} refreshWishes={refreshWishes}/>
   if (isLoggedIn && (wishes === undefined || wishes.length == 0))
     return <NotAbleWishlist/>
@@ -89,12 +90,14 @@ const Wishlist = () => {
   const [isAdmin, setIsAdmin] = useState(false)
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [loginError, setLoginError] = useState('')
+  const [isEditing, setIsEditing] = useState(false)
 
   const logOut = () => {
     removeUserName()
     setWishes([])
     setIsLoggedIn(false)
     setIsAdmin(false)
+    setIsEditing(false)
   }
 
   const logIn = async (name: string) => {
@@ -140,8 +143,18 @@ const Wishlist = () => {
         logOut={logOut}
       />
 
+      {isAdmin
+        ? <button
+          onClick={() => setIsEditing(!isEditing)}
+          style={{cursor: 'pointer', marginTop: "0.5em", marginBottom: "1em", marginLeft: 15}}
+        >
+          {isEditing ? "View" : "Edit"}
+        </button>
+        : <></>
+      }
+
       <div>
-        <WishlistSelector wishes={wishes} userName={userName} isAdmin={isAdmin} isLoggedIn={isLoggedIn} refreshWishes={refreshWishes}/>
+        <WishlistSelector wishes={wishes} userName={userName} isAdmin={isAdmin} isLoggedIn={isLoggedIn} isEditing={isEditing} refreshWishes={refreshWishes}/>
       </div>
     </>
   )

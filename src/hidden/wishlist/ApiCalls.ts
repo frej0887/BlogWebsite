@@ -91,10 +91,3 @@ export const deleteWish = async (
   if (!response.ok)
     throw new Error("Could not delete wish");
 }
-
-export const status = async (): Promise<void> => {
-  const response = await fetch("/wishes_api/status")
-  if (!response.ok)
-    throw new Error("Site down");
-  return
-}

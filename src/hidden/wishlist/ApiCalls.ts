@@ -24,7 +24,9 @@ export const fetchWishes = async (
     const data = await response.json() as {wishes: Wish[]}
     return {wishes: data.wishes, loggedIn: true};
   }
-  return {wishes: [], loggedIn: false};
+  if (response.status == 401)
+    return {wishes: [], loggedIn: false}
+  throw new Error(`Could not fetch wish: status code ${response.status}`);
 }
 
 export const fetchIsAdmin = async (
@@ -88,4 +90,11 @@ export const deleteWish = async (
   })
   if (!response.ok)
     throw new Error("Could not delete wish");
+}
+
+export const status = async (): Promise<void> => {
+  const response = await fetch("/wishes_api/status")
+  if (!response.ok)
+    throw new Error("Site down");
+  return
 }
